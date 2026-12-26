@@ -1440,7 +1440,7 @@
       "sizeTitle": "Medidas",
       "sizeText": "",
       "shippingTitle": "Entrega",
-      "shippingText": "O prazo e o valor aparecem no carrinho, antes de pagar, pelo CEP de entrega. Assim que o pedido sai, você recebe o código de rastreio.",
+      "shippingText": "O prazo e o valor aparecem no fechamento da compra, antes de pagar, pelo CEP de entrega. Assim que o pedido sai, você recebe o código de rastreio.",
       "returnsTitle": "Trocas",
       "returnsText": "Você tem até 7 dias corridos depois de receber para desistir da compra. A peça precisa estar sem uso, com as etiquetas e a embalagem original."
     },
@@ -1650,7 +1650,7 @@
       "items": [
         {
           "q": "Qual o prazo de entrega?",
-          "a": "O prazo e o valor aparecem no carrinho, antes de pagar, pelo CEP de entrega. Assim que o pedido sai, você recebe o código de rastreio."
+          "a": "O prazo e o valor aparecem no fechamento da compra, antes de pagar, pelo CEP de entrega. Assim que o pedido sai, você recebe o código de rastreio."
         },
         {
           "q": "Posso trocar?",
