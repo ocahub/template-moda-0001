@@ -1,0 +1,1759 @@
+{
+  "id": "template-moda-0001",
+  "name": "Moda 0001 · Silhueta",
+  "version": "1.0.0",
+  "description": "Loja de moda editorial: a marca gigante atrás do modelo recortado, faixa preta de linhas, banners de foto inteira, vitrines em cartões verticais e página de produto com amostras de cor, guia de medidas e parecidos. Preto, cinza-quente e Instrument Sans.",
+  "cover": "preview.png",
+  "screenshot": "preview-full.jpg",
+  "modules": [
+    "sales:CreateProduct"
+  ],
+  "groups": [
+    "Topo",
+    "Loja",
+    "Conteúdo",
+    "Contato"
+  ],
+  "theme": {
+    "palettes": [
+      {
+        "id": "grafite",
+        "label": "Preto e cinza-quente",
+        "primary": "#0C0C0C",
+        "ink2": "#5C5A56",
+        "bg": "#E2E0DC",
+        "soft": "#F4F3F1",
+        "line": "#DAD8D3",
+        "dark": "#0C0C0C",
+        "accent": "#0C0C0C"
+      },
+      {
+        "id": "neve",
+        "label": "Preto e cinza frio",
+        "primary": "#101214",
+        "ink2": "#565B61",
+        "bg": "#E3E6E9",
+        "soft": "#F3F5F6",
+        "line": "#D8DCE0",
+        "dark": "#101214",
+        "accent": "#101214"
+      },
+      {
+        "id": "duna",
+        "label": "Café e areia",
+        "primary": "#2A1D14",
+        "ink2": "#6A5A4C",
+        "bg": "#E9DFD0",
+        "soft": "#F7F2EA",
+        "line": "#DDD1BF",
+        "dark": "#2A1D14",
+        "accent": "#2A1D14"
+      },
+      {
+        "id": "marinho",
+        "label": "Marinho e névoa",
+        "primary": "#111C33",
+        "ink2": "#525C70",
+        "bg": "#DDE3EC",
+        "soft": "#F2F5F9",
+        "line": "#D0D8E4",
+        "dark": "#111C33",
+        "accent": "#111C33"
+      }
+    ],
+    "fonts": [
+      {
+        "id": "instrument",
+        "label": "Instrument Sans",
+        "body": "'Instrument Sans', 'Helvetica Neue', Arial, sans-serif",
+        "display": "'Instrument Sans', 'Helvetica Neue', Arial, sans-serif"
+      },
+      {
+        "id": "helvetica",
+        "label": "Helvetica (do aparelho)",
+        "body": "'Helvetica Neue', Helvetica, Arial, sans-serif",
+        "display": "'Helvetica Neue', Helvetica, Arial, sans-serif"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "type": "header",
+      "label": "Cabeçalho",
+      "group": "Global",
+      "global": true,
+      "description": "Faixa preta de avisos com atalhos, menu, marca no centro, busca, conta e carrinho. Aparece em todas as páginas.",
+      "skeleton": [
+        "@dark text:1",
+        "nav logo nav"
+      ],
+      "fields": [
+        {
+          "key": "notices",
+          "label": "Avisos do topo",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha; trocam sozinhos. Vazio: sem faixa."
+        },
+        {
+          "key": "topLinks",
+          "label": "Atalhos à direita",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha: Texto | /endereco. Endereço vazio (Texto |) abre o WhatsApp."
+        },
+        {
+          "key": "logoImage",
+          "label": "Logotipo (imagem)",
+          "type": "image",
+          "optional": true,
+          "help": "Sem imagem, vale o logotipo da loja; sem ele, o nome."
+        },
+        {
+          "key": "logo",
+          "label": "Nome da marca",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: o nome da loja."
+        },
+        {
+          "key": "searchPlaceholder",
+          "label": "Texto da busca",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "menu",
+          "label": "Menu",
+          "type": "items",
+          "min": 0,
+          "max": 6,
+          "itemTitle": "label",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Texto",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "optional": true,
+              "help": "Página do site (/verao), outro site (https://...) ou vazio para o WhatsApp."
+            }
+          ],
+          "newItem": {
+            "label": "Loja",
+            "link": "/loja"
+          }
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "label": "Página do produto",
+      "group": "Global",
+      "global": true,
+      "description": "Textos que valem para todos os produtos: forma de pagamento, vantagens e as abas de medidas, entrega e trocas.",
+      "skeleton": [
+        "image | title:lg text:1 chips:4 buttons",
+        "text:3"
+      ],
+      "fields": [
+        {
+          "key": "badge",
+          "label": "Etiqueta",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "payText",
+          "label": "Linha embaixo do preço",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "perks",
+          "label": "Vantagens",
+          "type": "items",
+          "min": 0,
+          "max": 3,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "icon",
+              "label": "Ícone",
+              "type": "select",
+              "options": [
+                {
+                  "value": "caminhao",
+                  "label": "Caminhão (entrega)"
+                },
+                {
+                  "value": "troca",
+                  "label": "Setas (troca)"
+                },
+                {
+                  "value": "selo",
+                  "label": "Selo (qualidade)"
+                },
+                {
+                  "value": "cadeado",
+                  "label": "Cadeado (compra segura)"
+                },
+                {
+                  "value": "fio",
+                  "label": "Novelo (tricô)"
+                },
+                {
+                  "value": "fabrica",
+                  "label": "Fábrica"
+                },
+                {
+                  "value": "cartao",
+                  "label": "Cartão"
+                },
+                {
+                  "value": "pix",
+                  "label": "PIX"
+                },
+                {
+                  "value": "local",
+                  "label": "Alfinete (local)"
+                },
+                {
+                  "value": "regua",
+                  "label": "Régua (medidas)"
+                },
+                {
+                  "value": "relogio",
+                  "label": "Relógio"
+                }
+              ]
+            },
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "text",
+              "label": "Texto curto",
+              "type": "text",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "icon": "cadeado",
+            "title": "Compra segura",
+            "text": "Dados protegidos"
+          }
+        },
+        {
+          "key": "sizeTitle",
+          "label": "Aba de medidas: nome",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "sizeText",
+          "label": "Aba de medidas: texto",
+          "type": "area",
+          "optional": true,
+          "help": "Vazio: sem a aba."
+        },
+        {
+          "key": "shippingTitle",
+          "label": "Aba de entrega: nome",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "shippingText",
+          "label": "Aba de entrega: texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "returnsTitle",
+          "label": "Aba de trocas: nome",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "returnsText",
+          "label": "Aba de trocas: texto",
+          "type": "area",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "footer",
+      "label": "Rodapé",
+      "group": "Global",
+      "global": true,
+      "description": "Rodapé preto com texto, links, atendimento, pagamentos e o botão flutuante do WhatsApp.",
+      "skeleton": [
+        "@dark text:2 | links:3 | links:3 | text:3"
+      ],
+      "fields": [
+        {
+          "key": "about",
+          "label": "Sobre a loja",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "col1Title",
+          "label": "Coluna 1: título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "col1Links",
+          "label": "Coluna 1: links",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha: Texto | /endereco"
+        },
+        {
+          "key": "col2Title",
+          "label": "Coluna 2: título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "col2Links",
+          "label": "Coluna 2: links",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha: Texto | /endereco"
+        },
+        {
+          "key": "contactTitle",
+          "label": "Atendimento: título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "hours",
+          "label": "Horário",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "payments",
+          "label": "Pagamentos",
+          "type": "text",
+          "optional": true,
+          "help": "Separados por vírgula: PIX, Visa, Master"
+        },
+        {
+          "key": "note",
+          "label": "Linha final",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: CNPJ"
+        },
+        {
+          "key": "floating",
+          "label": "Botão flutuante do WhatsApp",
+          "type": "select",
+          "options": [
+            {
+              "value": "sim",
+              "label": "Mostrar"
+            },
+            {
+              "value": "nao",
+              "label": "Não mostrar"
+            }
+          ]
+        },
+        {
+          "key": "floatingMessage",
+          "label": "Mensagem do WhatsApp",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "label": "Marca gigante e modelo",
+      "group": "Topo",
+      "description": "A marca em letra gigante e, na frente dela, a pessoa recortada. Use uma foto de corpo inteiro sem fundo (PNG ou WebP transparente).",
+      "skeleton": [
+        "@soft text:1 title:lg",
+        "@soft image",
+        "@soft buttons"
+      ],
+      "fields": [
+        {
+          "key": "word",
+          "label": "Palavra de fundo",
+          "type": "text",
+          "optional": true,
+          "help": "Curta: até 8 letras fica melhor. Aceita {empresa}."
+        },
+        {
+          "key": "image",
+          "label": "Foto recortada (sem fundo)",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Descrição da foto",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Chamada",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Página do site (/verao), outro site (https://...) ou vazio para o WhatsApp."
+        },
+        {
+          "key": "button2",
+          "label": "Segundo link",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link2",
+          "label": "Endereço do segundo link",
+          "type": "text",
+          "optional": true,
+          "help": "Página do site (/verao), outro site (https://...) ou vazio para o WhatsApp."
+        },
+        {
+          "key": "note",
+          "label": "Nota no canto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "tone",
+          "label": "Foto",
+          "type": "select",
+          "options": [
+            {
+              "value": "cor",
+              "label": "Colorida"
+            },
+            {
+              "value": "pb",
+              "label": "Preto e branco"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "banner",
+      "label": "Banner de foto",
+      "group": "Topo",
+      "description": "Foto inteira com título grande de um lado.",
+      "skeleton": [
+        "@image eyebrow title:lg text:1 buttons"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Para um link levar até aqui: com \"novidades\", o endereço é /#novidades."
+        },
+        {
+          "key": "image",
+          "label": "Imagem",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Descrição da foto",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "focus",
+          "label": "Enquadramento da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: center 20%. Vazio: centro."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Página do site (/verao), outro site (https://...) ou vazio para o WhatsApp."
+        },
+        {
+          "key": "tone",
+          "label": "Texto",
+          "type": "select",
+          "options": [
+            {
+              "value": "claro",
+              "label": "Escuro sobre foto clara"
+            },
+            {
+              "value": "escuro",
+              "label": "Branco sobre foto escura"
+            }
+          ]
+        },
+        {
+          "key": "side",
+          "label": "Lado do texto",
+          "type": "select",
+          "options": [
+            {
+              "value": "esquerda",
+              "label": "Esquerda"
+            },
+            {
+              "value": "direita",
+              "label": "Direita"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pagehead",
+      "label": "Topo de página",
+      "group": "Topo",
+      "description": "Título das páginas internas, com foto opcional ao lado.",
+      "skeleton": [
+        "@soft title:lg text:1 | image"
+      ],
+      "fields": [
+        {
+          "key": "image",
+          "label": "Imagem",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "focus",
+          "label": "Enquadramento da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: center 20%. Vazio: centro."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "lines",
+      "label": "Linhas da loja",
+      "group": "Loja",
+      "description": "Faixa preta com até 4 linhas (masculino, infantil, verão), cada uma com foto e link.",
+      "skeleton": [
+        "@dark cards:3"
+      ],
+      "fields": [
+        {
+          "key": "items",
+          "label": "Linhas",
+          "type": "items",
+          "min": 1,
+          "max": 4,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "image",
+              "label": "Imagem",
+              "type": "image",
+              "optional": true
+            },
+            {
+              "key": "focus",
+              "label": "Enquadramento da foto",
+              "type": "text",
+              "optional": true,
+              "help": "Ex.: center 20%. Vazio: centro."
+            },
+            {
+              "key": "title",
+              "label": "Nome",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "text",
+              "label": "Frase",
+              "type": "area",
+              "optional": true
+            },
+            {
+              "key": "button",
+              "label": "Texto do link",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "optional": true,
+              "help": "Página do site (/verao), outro site (https://...) ou vazio para o WhatsApp."
+            }
+          ],
+          "newItem": {
+            "image": "",
+            "title": "Nova linha",
+            "text": "Uma frase curta.",
+            "button": "Ver",
+            "link": "/loja",
+            "focus": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "rail",
+      "label": "Vitrine de produtos",
+      "group": "Loja",
+      "description": "Produtos escolhidos, em carrossel ou em grade.",
+      "skeleton": [
+        "title | text:1",
+        "products:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Para um link levar até aqui: com \"novidades\", o endereço é /#novidades."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "subtitle",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "more",
+          "label": "Link ver tudo",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "moreLink",
+          "label": "Endereço do link",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "products",
+          "label": "Produtos",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha, pelo endereço (/produto/cardigan ou só o final). Desconto: o preço antigo depois de uma barra (cardigan | 229,90). Vazio: os primeiros da loja."
+        },
+        {
+          "key": "count",
+          "label": "Quantos",
+          "type": "select",
+          "options": [
+            {
+              "value": "4",
+              "label": "4"
+            },
+            {
+              "value": "8",
+              "label": "8"
+            },
+            {
+              "value": "12",
+              "label": "12"
+            },
+            {
+              "value": "16",
+              "label": "16"
+            }
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Formato",
+          "type": "select",
+          "options": [
+            {
+              "value": "grade",
+              "label": "Grade"
+            },
+            {
+              "value": "carrossel",
+              "label": "Carrossel"
+            }
+          ]
+        },
+        {
+          "key": "flag",
+          "label": "Selo",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "branco",
+              "label": "Branco"
+            },
+            {
+              "value": "cinza",
+              "label": "Cinza"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "tabs",
+      "label": "Vitrine com abas",
+      "group": "Loja",
+      "description": "Várias listas de produtos num lugar só.",
+      "skeleton": [
+        "title | chips:3",
+        "products:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Para um link levar até aqui: com \"novidades\", o endereço é /#novidades."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "count",
+          "label": "Produtos por aba",
+          "type": "select",
+          "options": [
+            {
+              "value": "4",
+              "label": "4"
+            },
+            {
+              "value": "8",
+              "label": "8"
+            },
+            {
+              "value": "12",
+              "label": "12"
+            }
+          ]
+        },
+        {
+          "key": "tabs",
+          "label": "Abas",
+          "type": "items",
+          "min": 1,
+          "max": 5,
+          "itemTitle": "label",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Nome",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "flag",
+              "label": "Selo",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "products",
+              "label": "Produtos",
+              "type": "area",
+              "optional": true,
+              "help": "Um por linha, pelo endereço (/produto/cardigan ou só o final). Desconto: o preço antigo depois de uma barra (cardigan | 229,90). Vazio: os primeiros da loja."
+            }
+          ],
+          "newItem": {
+            "label": "Nova aba",
+            "flag": "",
+            "products": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "label": "Grade de produtos",
+      "group": "Loja",
+      "description": "Para as páginas de categoria: os produtos escolhidos, com ordenação por preço.",
+      "skeleton": [
+        "title",
+        "products:4",
+        "products:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Para um link levar até aqui: com \"novidades\", o endereço é /#novidades."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "subtitle",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "products",
+          "label": "Produtos",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha, pelo endereço (/produto/cardigan ou só o final). Desconto: o preço antigo depois de uma barra (cardigan | 229,90). Vazio: os primeiros da loja."
+        },
+        {
+          "key": "flag",
+          "label": "Selo",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "button",
+          "label": "Botão para todos os produtos",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "looks",
+      "label": "Editorial de fotos",
+      "group": "Conteúdo",
+      "description": "Até 4 fotos altas lado a lado, com rótulo e link.",
+      "skeleton": [
+        "title",
+        "gallery:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Para um link levar até aqui: com \"novidades\", o endereço é /#novidades."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "subtitle",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "more",
+          "label": "Link",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "moreLink",
+          "label": "Endereço do link",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Fotos",
+          "type": "items",
+          "min": 2,
+          "max": 4,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "image",
+              "label": "Imagem",
+              "type": "image",
+              "optional": true
+            },
+            {
+              "key": "imageAlt",
+              "label": "Descrição da foto",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "focus",
+              "label": "Enquadramento da foto",
+              "type": "text",
+              "optional": true,
+              "help": "Ex.: center 20%. Vazio: centro."
+            },
+            {
+              "key": "title",
+              "label": "Rótulo",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "optional": true,
+              "help": "Página do site (/verao), outro site (https://...) ou vazio para o WhatsApp."
+            }
+          ],
+          "newItem": {
+            "image": "",
+            "imageAlt": "",
+            "title": "Novo look",
+            "link": "/loja",
+            "focus": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "label": "Foto e texto",
+      "group": "Conteúdo",
+      "description": "Metade foto, metade texto, com números opcionais.",
+      "skeleton": [
+        "image | eyebrow title:lg text:3 stats:3 buttons"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Para um link levar até aqui: com \"novidades\", o endereço é /#novidades."
+        },
+        {
+          "key": "image",
+          "label": "Imagem",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Descrição da foto",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "focus",
+          "label": "Enquadramento da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: center 20%. Vazio: centro."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "stats",
+          "label": "Números",
+          "type": "items",
+          "min": 0,
+          "max": 4,
+          "itemTitle": "value",
+          "fields": [
+            {
+              "key": "value",
+              "label": "Número",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "label",
+              "label": "Detalhe",
+              "type": "text",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "value": "10",
+            "label": "anos"
+          }
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Página do site (/verao), outro site (https://...) ou vazio para o WhatsApp."
+        },
+        {
+          "key": "message",
+          "label": "Mensagem (se for WhatsApp)",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "side",
+          "label": "Lado do texto",
+          "type": "select",
+          "options": [
+            {
+              "value": "direita",
+              "label": "Direita"
+            },
+            {
+              "value": "esquerda",
+              "label": "Esquerda"
+            }
+          ]
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "cinza",
+              "label": "Cinza"
+            },
+            {
+              "value": "preto",
+              "label": "Preto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "perks",
+      "label": "Faixa de benefícios",
+      "group": "Conteúdo",
+      "description": "Até 4 benefícios com ícone.",
+      "skeleton": [
+        "@soft icons:4"
+      ],
+      "fields": [
+        {
+          "key": "items",
+          "label": "Benefícios",
+          "type": "items",
+          "min": 1,
+          "max": 4,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "icon",
+              "label": "Ícone",
+              "type": "select",
+              "options": [
+                {
+                  "value": "caminhao",
+                  "label": "Caminhão (entrega)"
+                },
+                {
+                  "value": "troca",
+                  "label": "Setas (troca)"
+                },
+                {
+                  "value": "selo",
+                  "label": "Selo (qualidade)"
+                },
+                {
+                  "value": "cadeado",
+                  "label": "Cadeado (compra segura)"
+                },
+                {
+                  "value": "fio",
+                  "label": "Novelo (tricô)"
+                },
+                {
+                  "value": "fabrica",
+                  "label": "Fábrica"
+                },
+                {
+                  "value": "cartao",
+                  "label": "Cartão"
+                },
+                {
+                  "value": "pix",
+                  "label": "PIX"
+                },
+                {
+                  "value": "local",
+                  "label": "Alfinete (local)"
+                },
+                {
+                  "value": "regua",
+                  "label": "Régua (medidas)"
+                },
+                {
+                  "value": "relogio",
+                  "label": "Relógio"
+                }
+              ]
+            },
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "text",
+              "label": "Texto curto",
+              "type": "text",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "icon": "cadeado",
+            "title": "Compra segura",
+            "text": "Dados protegidos"
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "label": "Texto",
+      "group": "Conteúdo",
+      "description": "Texto corrido para políticas e páginas institucionais.",
+      "skeleton": [
+        "title text:6"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Para um link levar até aqui: com \"novidades\", o endereço é /#novidades."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "body",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "stores",
+      "label": "Lojas físicas",
+      "group": "Contato",
+      "description": "Endereços com o link do mapa.",
+      "skeleton": [
+        "@soft title",
+        "@soft text:2 | text:2 | text:2"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Para um link levar até aqui: com \"novidades\", o endereço é /#novidades."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "subtitle",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Lojas",
+          "type": "items",
+          "min": 1,
+          "max": 12,
+          "itemTitle": "name",
+          "fields": [
+            {
+              "key": "name",
+              "label": "Nome",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "address",
+              "label": "Endereço",
+              "type": "area",
+              "optional": true
+            },
+            {
+              "key": "city",
+              "label": "Cidade",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "phone",
+              "label": "Telefone",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "map",
+              "label": "Link do mapa",
+              "type": "text",
+              "optional": true,
+              "help": "Vazio: montado do endereço."
+            }
+          ],
+          "newItem": {
+            "name": "Loja",
+            "address": "Rua, número",
+            "city": "Cidade",
+            "phone": "",
+            "map": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "label": "Perguntas frequentes",
+      "group": "Contato",
+      "description": "Abre e fecha, com o convite para o WhatsApp.",
+      "skeleton": [
+        "title text:2 button | faq:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Para um link levar até aqui: com \"novidades\", o endereço é /#novidades."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "whatsapp",
+          "label": "Botão do WhatsApp",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Perguntas",
+          "type": "items",
+          "min": 1,
+          "max": 20,
+          "itemTitle": "q",
+          "fields": [
+            {
+              "key": "q",
+              "label": "Pergunta",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "a",
+              "label": "Resposta",
+              "type": "area",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "q": "Nova pergunta",
+            "a": "Resposta"
+          }
+        }
+      ]
+    }
+  ],
+  "sectionDefaults": {
+    "header": {
+      "notices": "Envio para todo o Brasil\nPague com PIX ou cartão",
+      "topLinks": "Atendimento | /atendimento\nFale no WhatsApp |",
+      "logoImage": "",
+      "logo": "",
+      "searchPlaceholder": "O que você procura?",
+      "menu": [
+        {
+          "label": "Novidades",
+          "link": "/novidades"
+        },
+        {
+          "label": "Loja",
+          "link": "/loja"
+        },
+        {
+          "label": "Sobre",
+          "link": "/sobre"
+        }
+      ]
+    },
+    "product": {
+      "badge": "",
+      "payText": "PIX ou cartão de crédito",
+      "perks": [
+        {
+          "icon": "caminhao",
+          "title": "Envio para o Brasil",
+          "text": "Frete pelo CEP"
+        },
+        {
+          "icon": "troca",
+          "title": "Troca em 7 dias",
+          "text": "Depois de receber"
+        },
+        {
+          "icon": "cadeado",
+          "title": "Compra segura",
+          "text": "Dados protegidos"
+        }
+      ],
+      "sizeTitle": "Medidas",
+      "sizeText": "",
+      "shippingTitle": "Entrega",
+      "shippingText": "O prazo e o valor aparecem no carrinho, antes de pagar, pelo CEP de entrega. Assim que o pedido sai, você recebe o código de rastreio.",
+      "returnsTitle": "Trocas",
+      "returnsText": "Você tem até 7 dias corridos depois de receber para desistir da compra. A peça precisa estar sem uso, com as etiquetas e a embalagem original."
+    },
+    "footer": {
+      "about": "Conte em duas linhas o que a sua marca faz.",
+      "col1Title": "Loja",
+      "col1Links": "Todos os produtos | /loja\nNovidades | /novidades",
+      "col2Title": "Ajuda",
+      "col2Links": "Atendimento | /atendimento\nMinha conta | /minha-conta",
+      "contactTitle": "Atendimento",
+      "hours": "",
+      "payments": "PIX, Visa, Master, Elo",
+      "note": "",
+      "floating": "sim",
+      "floatingMessage": "Olá! Vim pelo site e gostaria de mais informações."
+    },
+    "hero": {
+      "word": "{empresa}",
+      "image": "/_template/img/hero.webp",
+      "imageAlt": "",
+      "title": "Moda que\nacompanha\no seu passo.",
+      "text": "",
+      "button": "Comprar agora",
+      "link": "/loja",
+      "button2": "Ver novidades",
+      "link2": "/novidades",
+      "note": "Nova\ncoleção",
+      "tone": "cor"
+    },
+    "banner": {
+      "anchor": "",
+      "image": "/_template/img/circulo.webp",
+      "imageAlt": "",
+      "focus": "center 60%",
+      "eyebrow": "Nova estação",
+      "title": "Novos\nares",
+      "text": "Tudo o que acabou de chegar.",
+      "button": "Ver a coleção",
+      "link": "/novidades",
+      "tone": "escuro",
+      "side": "esquerda"
+    },
+    "pagehead": {
+      "image": "",
+      "focus": "",
+      "title": "Título da página",
+      "text": ""
+    },
+    "lines": {
+      "items": [
+        {
+          "image": "/_template/img/jeans.webp",
+          "focus": "",
+          "title": "Jeans",
+          "text": "O essencial de todo dia.",
+          "button": "Ver a linha",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/sentado.webp",
+          "focus": "",
+          "title": "Alfaiataria",
+          "text": "Leve e sem esforço.",
+          "button": "Ver a linha",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/jaqueta.webp",
+          "focus": "",
+          "title": "Jaquetas",
+          "text": "A camada que faltava.",
+          "button": "Ver a linha",
+          "link": "/loja"
+        }
+      ]
+    },
+    "rail": {
+      "anchor": "",
+      "title": "Os mais queridos",
+      "subtitle": "",
+      "more": "Ver tudo",
+      "moreLink": "/loja",
+      "products": "",
+      "count": "8",
+      "layout": "grade",
+      "flag": "",
+      "tone": "branco"
+    },
+    "tabs": {
+      "anchor": "",
+      "title": "Escolhas da semana",
+      "count": "8",
+      "tabs": [
+        {
+          "label": "Mais vendidos",
+          "flag": "",
+          "products": ""
+        },
+        {
+          "label": "Novidades",
+          "flag": "Novo",
+          "products": ""
+        }
+      ]
+    },
+    "grid": {
+      "anchor": "",
+      "title": "",
+      "subtitle": "",
+      "products": "",
+      "flag": "",
+      "button": "Ver todos os produtos"
+    },
+    "looks": {
+      "anchor": "",
+      "title": "Inspire-se",
+      "subtitle": "",
+      "more": "",
+      "moreLink": "",
+      "items": [
+        {
+          "image": "/_template/img/sentado.webp",
+          "imageAlt": "",
+          "focus": "",
+          "title": "Alfaiataria",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/jeans.webp",
+          "imageAlt": "",
+          "focus": "",
+          "title": "Jeans",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/circulo.webp",
+          "imageAlt": "",
+          "focus": "",
+          "title": "Casual",
+          "link": "/loja"
+        }
+      ]
+    },
+    "split": {
+      "anchor": "",
+      "image": "/_template/img/jaqueta.webp",
+      "imageAlt": "",
+      "focus": "center",
+      "eyebrow": "Quem somos",
+      "title": "Feito por gente que entende de roupa",
+      "text": "Conte aqui a história da marca: onde começou, como as peças são feitas e o que as torna diferentes.",
+      "stats": [],
+      "button": "Conheça a marca",
+      "link": "/sobre",
+      "message": "",
+      "side": "direita",
+      "tone": "cinza"
+    },
+    "perks": {
+      "items": [
+        {
+          "icon": "caminhao",
+          "title": "Envio para o Brasil",
+          "text": "Frete calculado pelo CEP"
+        },
+        {
+          "icon": "troca",
+          "title": "Troca fácil",
+          "text": "Até 7 dias após receber"
+        },
+        {
+          "icon": "selo",
+          "title": "Qualidade",
+          "text": "Peças conferidas uma a uma"
+        },
+        {
+          "icon": "cadeado",
+          "title": "Pagamento seguro",
+          "text": "PIX e cartão de crédito"
+        }
+      ]
+    },
+    "text": {
+      "anchor": "",
+      "title": "Título",
+      "body": "Escreva aqui."
+    },
+    "stores": {
+      "anchor": "lojas",
+      "title": "Nossas lojas",
+      "subtitle": "",
+      "items": [
+        {
+          "name": "Loja",
+          "address": "Rua, número",
+          "city": "Cidade",
+          "phone": "",
+          "map": ""
+        }
+      ]
+    },
+    "faq": {
+      "anchor": "duvidas",
+      "title": "Perguntas frequentes",
+      "text": "Não achou a resposta? Chame no WhatsApp.",
+      "whatsapp": "Tirar uma dúvida",
+      "items": [
+        {
+          "q": "Qual o prazo de entrega?",
+          "a": "O prazo e o valor aparecem no carrinho, antes de pagar, pelo CEP de entrega. Assim que o pedido sai, você recebe o código de rastreio."
+        },
+        {
+          "q": "Posso trocar?",
+          "a": "Você tem até 7 dias corridos depois de receber para desistir da compra. A peça precisa estar sem uso, com as etiquetas e a embalagem original."
+        },
+        {
+          "q": "Quais as formas de pagamento?",
+          "a": "PIX e cartão de crédito, em ambiente seguro."
+        }
+      ]
+    }
+  },
+  "defaults": {
+    "theme": {
+      "palette": "grafite",
+      "fonts": "instrument"
+    },
+    "pages": [
+      {
+        "title": "Início",
+        "slug": "/",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          "hero",
+          "lines",
+          "banner",
+          "perks",
+          "rail",
+          "looks",
+          "split"
+        ]
+      },
+      {
+        "title": "Novidades",
+        "slug": "/novidades",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "title": "Novidades",
+              "text": "O que acabou de chegar."
+            }
+          },
+          {
+            "type": "grid",
+            "props": {
+              "flag": "Novo"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Sobre",
+        "slug": "/sobre",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "title": "Sobre a {empresa}"
+            }
+          },
+          {
+            "type": "split",
+            "props": {
+              "button": ""
+            }
+          }
+        ]
+      },
+      {
+        "title": "Atendimento",
+        "slug": "/atendimento",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "title": "Atendimento",
+              "text": "WhatsApp {whatsapp} · {email}"
+            }
+          },
+          "faq"
+        ]
+      }
+    ]
+  },
+  "variableKeys": [
+    "empresa",
+    "whatsapp",
+    "telefone",
+    "email",
+    "endereco",
+    "instagram"
+  ],
+  "variables": "Os textos aceitam {empresa}, {whatsapp}, {telefone}, {email}, {endereco} e {instagram}: o site mostra os contatos de Loja › Dados da loja › Contatos do site. Nas vitrines, os produtos são escolhidos pelo endereço (um por linha) e o preço vem sempre atual da loja."
+}
