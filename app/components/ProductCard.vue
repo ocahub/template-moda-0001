@@ -12,7 +12,7 @@ const range = computed(() => p.value.priceTo > p.value.priceFrom)
   <NuxtLink class="m-card" :to="links.product(p.slug)">
     <span class="m-card__pic">
       <img
-        v-if="shopImage(p)" :src="shopImage(p)" :srcset="shopSrcset(p)" sizes="(min-width: 900px) 300px, 50vw"
+        v-if="shopImage(p)" :src="shopImage(p)" :srcset="shopSrcset(p)" sizes="(min-width: 1100px) 296px, (min-width: 821px) 33vw, calc(50vw - 26px)"
         :alt="p.image?.alt || p.name" :loading="eager ? undefined : 'lazy'" width="600" height="800"
       >
       <span v-if="pick.off || flag" class="m-card__flags">

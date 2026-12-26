@@ -33,6 +33,9 @@ export default defineNuxtConfig({
   // A folha de estilo vai no HTML: a primeira pintura não espera outro arquivo.
   features: { inlineStyles: true },
 
+  // Páginas e arquivos já saem comprimidos do build (na Netlify, a rede dela cuida disso).
+  nitro: { compressPublicAssets: { gzip: true, brotli: true } },
+
   app: {
     head: {
       htmlAttrs: { lang: 'pt-BR' },

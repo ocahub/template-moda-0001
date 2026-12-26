@@ -37,7 +37,7 @@ const pays = computed(() => (p.value.payments ?? '').split(',').map((s: string) 
         <p v-if="pays.length" class="m-pay"><span v-for="x in pays" :key="x">{{ x }}</span></p>
       </div>
     </div>
-    <p class="m-wrap m-footer__word" aria-hidden="true">{{ name }}</p>
+    <div class="m-wrap m-footer__word" :data-word="name" aria-hidden="true" />
     <div class="m-wrap m-legal">
       <span>© {{ new Date().getFullYear() }} {{ name }}<template v-if="p.note"> · {{ company.text(p.note) }}</template></span>
       <RhCookiePreferences />
